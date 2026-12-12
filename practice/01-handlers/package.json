@@ -1,0 +1,13 @@
+{
+  "name": "study-10-01-handlers",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test contract.test.js"
+  },
+  "dependencies": {
+    "@hapi/hapi": "21.4.14",
+    "express": "5.3.0",
+    "koa": "3.3.0"
+  }
+}

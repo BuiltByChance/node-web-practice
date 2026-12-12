@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "sqlite"
+  url = "file:./reading.db"
+}
+model Book {
+  id    Int    @id @default(autoincrement())
+  title String
+  stock Int
+  loans Loan[]
+}
+model Loan {
+  id     Int  @id @default(autoincrement())
+  bookId Int
+  book   Book @relation(fields:[bookId], references:[id])
+}

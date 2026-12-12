@@ -1,0 +1,12 @@
+{
+  "name": "study-10-08-typeorm",
+  "private": true,
+  "scripts": {
+    "test": "node transfer.cjs"
+  },
+  "dependencies": {
+    "reflect-metadata": "0.2.2",
+    "sql.js": "1.17.0",
+    "typeorm": "0.3.31"
+  }
+}

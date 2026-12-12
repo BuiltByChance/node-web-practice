@@ -1,0 +1,12 @@
+{
+  "name": "study-10-07-prisma",
+  "private": true,
+  "scripts": {
+    "setup": "node ensure-file.cjs && prisma generate && prisma db push --skip-generate",
+    "test": "node borrow.cjs"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "prisma": "6.19.3"
+  }
+}

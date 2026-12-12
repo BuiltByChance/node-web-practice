@@ -1,0 +1,3 @@
+node_modules/
+prisma/reading.db*
+.env

@@ -1,0 +1,10 @@
+{
+  "name": "study-10-03-sails",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "sails": "1.5.18"
+  }
+}

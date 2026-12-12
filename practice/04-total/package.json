@@ -1,0 +1,10 @@
+{
+  "name": "study-10-04-total",
+  "private": true,
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "total5": "0.0.20"
+  }
+}

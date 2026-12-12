@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>库存通知</title><h1>一号书架</h1>
+<p id="state">正在连接</p><button disabled>借一本</button><output></output>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket=io();
+const btn=document.querySelector('button');
+const note=document.querySelector('output');
+let version=-1;
+function render(s){
+  if(s.version<version)return;
+  version=s.version;
+  document.querySelector('#state').textContent='余 '+s.left+' 本 · v'+version;
+}
+socket.on('stock',render);
+socket.on('disconnect',()=>{btn.disabled=true;note.textContent='已离线'});
+socket.on('connect',async()=>{
+  try{
+    const r=await socket.timeout(3000).emitWithAck('watch','1');
+    if(!r.ok)throw Error(r.error);
+    version=-1;
+    render(r.state);note.textContent='';btn.disabled=false;
+  }catch{note.textContent='订阅失败，请刷新'}
+});
+btn.onclick=async()=>{
+  btn.disabled=true;
+  try{
+    const r=await socket.timeout(3000).emitWithAck('borrow');
+    note.textContent=r.ok?'借阅成功':r.error;
+    btn.disabled=!socket.connected;
+  }catch{note.textContent='结果未知，请刷新核对'}
+};
+</script></html>
