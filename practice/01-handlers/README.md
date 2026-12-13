@@ -6,6 +6,17 @@
 
 **实测**　Node.js 24，Express 5、Koa 3、hapi 21。真实监听随机端口并逐一核对九次请求
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [catalog.js](catalog.js)
+- [contract.test.js](contract.test.js)
+- [package.json](package.json)
+- [servers.js](servers.js)
+- [start.js](start.js)
+
+</details>
+
 <a id="learn-b0401"></a>
 
 <details>
@@ -13,7 +24,7 @@
 
 **Node.js Web 框架（Nodejs Web Framework）**　Node.js 的 `node:http` 提供请求、响应和流等底层能力。框架在其上组织路由、中间件、参数解析、错误处理等重复工作。
 
-[nodejs.org](https://nodejs.org/api/http.html)　·　[expressjs.com](https://expressjs.com/en/guide/using-middleware.html)
+[nodejs.org](https://nodejs.org/api/http.html)　·　[expressjs.com](https://expressjs.com/en/guide/using-middleware.html)　·　[独立练习](#try-b0401)
 
 </details>
 
@@ -97,7 +108,7 @@ export async function start(kind,port=0){
 
 **Express.js**　按注册顺序组织中间件和路由。匹配的处理函数可以修改请求、结束响应，或调用 `next()` 把控制权交给后面的处理逻辑。
 
-[expressjs.com](https://expressjs.com/en/guide/using-middleware.html)
+[expressjs.com](https://expressjs.com/en/guide/using-middleware.html)　·　[独立练习](#try-b0402)
 
 </details>
 
@@ -110,7 +121,7 @@ export async function start(kind,port=0){
 
 **Koa.js**　中间件通过 `ctx` 访问请求与响应。外层执行 `await next()` 把控制权交给内层，待下游完成后从等待点继续执行。
 
-[koajs.com](https://koajs.com/)
+[koajs.com](https://koajs.com/)　·　[独立练习](#try-b0403)
 
 </details>
 
@@ -123,7 +134,7 @@ export async function start(kind,port=0){
 
 **hapi（Hapi.js）**　Node.js 服务框架，用包含 HTTP 方法、路径和处理函数的配置对象注册路由。路径参数、输入验证等选项可以和路由一起声明。
 
-[hapijs/hapi](https://github.com/hapijs/hapi/blob/master/API.md)
+[hapijs/hapi](https://github.com/hapijs/hapi/blob/master/API.md)　·　[独立练习](#try-b0409)
 
 </details>
 
@@ -170,6 +181,70 @@ for(const kind of ['express','koa','hapi']){
 </details>
 
 [Node HTTP](https://nodejs.org/api/http.html) · [Express 路由](https://expressjs.com/en/guide/routing.html) · [Express 5 错误](https://expressjs.com/en/guide/error-handling.html) · [Koa](https://koajs.com/) · [hapi API](https://github.com/hapijs/hapi/blob/master/API.md)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0401"></a>
+
+### Node.js Web 框架（Nodejs Web Framework）
+
+用一份测试检验三个框架。若它们都返回 200 就能宣布等价吗？
+
+<details>
+<summary>核对做法与结果</summary>
+
+把书号 1、2、9 放进表驱动测试。检查 HTTP 状态、JSON 结构和用于识别框架的 X-Stack，零库存必须与不存在分开。每个用例用完关闭服务器。
+
+[回看讲解](#learn-b0401)
+
+</details>
+
+<a id="try-b0402"></a>
+
+### Express.js
+
+在 Express 新增 GET /books/:id/available，复用原有路由前中间件。
+
+<details>
+<summary>核对做法与结果</summary>
+
+从 req.params.id 取字符串。存在时把 stock 与零比较，不存在时返回约定的 404。确保中间件在尚未发送响应时调用 next，写完响应后不再继续发送。
+
+[回看讲解](#learn-b0402)
+
+</details>
+
+<a id="try-b0403"></a>
+
+### Koa.js
+
+给 Koa 添加两层记录顺序的中间件，各在调用下游前后打印一个标记。
+
+<details>
+<summary>核对做法与结果</summary>
+
+依次 await next()，正常轨迹为外进、内进、内出、外出。核对回程设置的响应头和下游状态码。故意漏 await，再用异步下游比较顺序和返回结果。
+
+[回看讲解](#learn-b0403)
+
+</details>
+
+<a id="try-b0409"></a>
+
+### hapi（Hapi.js）
+
+在 hapi 配置一条带路径参数的查询，书号 9 返回统一错误体和标识头。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 /books/{id} 与 request.params.id 取得参数。通过 h.response(data).code(code).header(...) 设置响应，检查 2 返回库存 0、9 返回 404，避免用真假值判断库存存在性。
+
+[回看讲解](#learn-b0409)
+
+</details>
 
 ---
 

@@ -6,6 +6,17 @@
 
 **实测**　Socket.IO 4.8 的服务端、Node 客户端与 Chrome 双标签页。验证确认、房间广播、断开后重订阅及库存不足
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [check.js](check.js)
+- [index.html](index.html)
+- [package.json](package.json)
+- [server.js](server.js)
+- [stock.js](stock.js)
+
+</details>
+
 <a id="learn-b0405"></a>
 
 <details>
@@ -13,7 +24,7 @@
 
 **Socket.IO**　在客户端和服务端之间提供双向事件通信，可使用 WebSocket 等传输方式，另有事件封装和重连逻辑。可与普通 HTTP 路由配合使用。
 
-[socket.io · 1](https://socket.io/docs/v4/)　·　[socket.io · 2](https://socket.io/docs/v4/delivery-guarantees/)
+[socket.io · 1](https://socket.io/docs/v4/)　·　[socket.io · 2](https://socket.io/docs/v4/delivery-guarantees/)　·　[独立练习](#try-b0405)
 
 </details>
 
@@ -145,11 +156,30 @@ test('two subscribers and a returning client',{timeout:15000},async t=>{
 <details>
 <summary>设计检查</summary>
 
-用 Map 按书号保存状态和版本。watch 校验新书号，离开旧房间，再加入新房间并返回快照。服务器记录当前书号，通知包含 id；页面只接受当前订阅对应的信息，切换时重置该书的版本基线。测试先对两个房间分别记录事件，再切换、重连，确认没有遗留的旧房间通知。
+用 Map 按书号保存状态和版本。watch 校验新书号，离开旧房间，再加入新房间并返回快照。服务器记录当前书号，通知包含 id。页面只接受当前订阅对应的信息，切换时重置该书的版本基线。测试先对两个房间分别记录事件，再切换、重连，确认没有遗留的旧房间通知。
 
 </details>
 
 [事件与确认](https://socket.io/docs/v4/emitting-events/) · [房间](https://socket.io/docs/v4/rooms/) · [交付保证](https://socket.io/docs/v4/delivery-guarantees/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0405"></a>
+
+### Socket.IO
+
+在 Socket.IO 连接未 watch 前借阅，成功 watch 后再借一次。另开一个观察页面并重连。
+
+<details>
+<summary>核对做法与结果</summary>
+
+未加入对应房间应收到 watch first。加入后发送者得到 ack，观察者收到 stock，两者同一版本。重连重新订阅并读快照。ack 超时不能单独证明扣减失败。
+
+[回看讲解](#learn-b0405)
+
+</details>
 
 ---
 

@@ -6,7 +6,17 @@
 
 **推荐顺序**　只做一条完整路线，可选择第 1、5、7 章，再尝试下面的联合作业。准备比较框架，可先固定请求和预期结果，再替换不同请求处理器。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/node-web-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/node-web-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/node-web-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+
+**9 章 · 12 个条目 · 12 道分项练习与对应解法 · 1 项综合验收**
+
+## 第一次动手
+
+从仓库下载 ZIP 并解压。准备 Node.js 24 与 npm，进入 [practice/01-handlers](practice/01-handlers/README.md)。
+
+`npm install`，再执行 `npm test`
+
+**通过条件**　Express、Koa 和 hapi 都能区分有货、零库存和书目不存在。
 
 ## 用同一组请求验收不同服务框架与数据访问方式
 
@@ -38,3 +48,11 @@
 ## 怎样核对
 
 每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
+
+**离线复习**　解压后打开 `workshop.html`，可按关键词找讲解、复制代码、做题并在本机记录进度。首次装依赖和查阅外部资料可能需要网络。
+
+## 接着练
+
+[03　查询、推送与远程调用](https://github.com/BuiltByChance/api-communication-practice)　·　[12　关系型、文档型与分布式数据库](https://github.com/BuiltByChance/data-systems-review)
+
+[跨专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)　·　[双窗口综合项目](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/project/README.md)

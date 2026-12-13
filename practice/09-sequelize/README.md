@@ -6,6 +6,15 @@
 
 **实测**　Sequelize 6、pg 8 和独立 PostgreSQL 18 实例。真实连接、建表、关联与事务断言
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [.gitignore](.gitignore)
+- [borrow.cjs](borrow.cjs)
+- [package.json](package.json)
+
+</details>
+
 <a id="learn-b0707"></a>
 
 <details>
@@ -13,7 +22,7 @@
 
 **Sequelize（Node.js）**　以 Sequelize 6 为例，模型描述表的字段与行为，模型实例代表具体记录。构建实例与将其持久化是两个可分开的步骤。
 
-[sequelize.org](https://sequelize.org/docs/v6/core-concepts/model-instances/)
+[sequelize.org](https://sequelize.org/docs/v6/core-concepts/model-instances/)　·　[独立练习](#try-b0707)
 
 </details>
 
@@ -115,6 +124,25 @@ GROUP BY b.id,b.stock ORDER BY b.id DESC LIMIT 1;
 </details>
 
 [Sequelize 模型](https://sequelize.org/docs/v6/core-concepts/model-basics/) · [事务](https://sequelize.org/docs/v6/other-topics/transactions/) · [关系](https://sequelize.org/docs/v6/core-concepts/assocs/) · [PostgreSQL 建库](https://www.postgresql.org/docs/current/sql-createdatabase.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0707"></a>
+
+### Sequelize（Node.js）
+
+用 Sequelize 对最后一本书同时发起两次真实数据库事务，怎样确认业务只成功了一次？
+
+<details>
+<summary>核对做法与结果</summary>
+
+用独立练习库，事务内每条查询带正确 transaction，以带库存条件的更新结果决定能否写借阅记录。收集两次结果，再用 SQL 独立查库存 0、记录 1，失败事务没有残留。
+
+[回看讲解](#learn-b0707)
+
+</details>
 
 ---
 

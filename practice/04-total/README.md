@@ -6,6 +6,15 @@
 
 **实测**　Total.js 5 的 total5 包，真实 HTTP 检查三个书号的状态码和 JSON
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [app.js](app.js)
+- [controllers/books.js](controllers/books.js)
+- [package.json](package.json)
+
+</details>
+
 <a id="learn-b0408"></a>
 
 <details>
@@ -13,7 +22,7 @@
 
 **Total.js**　基于 Node.js 的 JavaScript 框架，可组织 Web 服务并发起对外 HTTP 请求。第 5 版的 `RESTBuilder` 可以把取消信号传给正在执行的请求。
 
-[totaljs/framework5](https://github.com/totaljs/framework5)
+[totaljs/framework5](https://github.com/totaljs/framework5)　·　[独立练习](#try-b0408)
 
 </details>
 
@@ -62,6 +71,25 @@ function show(ctrl){
 </details>
 
 [Total.js 5 文档](https://docs.totaljs.com/total5/) · [维护方源码](https://github.com/totaljs/framework5)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0408"></a>
+
+### Total.js
+
+给 Total.js 增加 /summary/，输出不同书号数和总库存，验证启动过程与请求处理的区别。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在已加载的控制器里注册路由，处理函数按每次请求从数据源求和，用 ctrl.json 输出。启动应用入口后再访问路由。仅执行控制器文件不能代替框架加载过程。
+
+[回看讲解](#learn-b0408)
+
+</details>
 
 ---
 

@@ -6,6 +6,16 @@
 
 **实测**　Sails 1.5，本机实例验证 200、404、库存为零及非预期路由
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [api/controllers/books/show.js](api/controllers/books/show.js)
+- [app.js](app.js)
+- [config/routes.js](config/routes.js)
+- [package.json](package.json)
+
+</details>
+
 <a id="learn-b0407"></a>
 
 <details>
@@ -13,7 +23,7 @@
 
 **Sails.js**　面向 Node.js 的 MVC 框架。蓝图机制能根据模型、控制器及配置提供常见资源操作的路由与处理逻辑，适合快速验证数据接口。
 
-[sailsjs.com · 1](https://sailsjs.com/documentation/concepts/blueprints)　·　[sailsjs.com · 2](https://sailsjs.com/documentation/reference/blueprint-api/find-one)
+[sailsjs.com · 1](https://sailsjs.com/documentation/concepts/blueprints)　·　[sailsjs.com · 2](https://sailsjs.com/documentation/reference/blueprint-api/find-one)　·　[独立练习](#try-b0407)
 
 </details>
 
@@ -75,6 +85,25 @@ Blueprints 可以按模型与动作约定提供自动化入口。本例未注册
 </details>
 
 [Sails 路由](https://sailsjs.com/documentation/concepts/routes) · [动作与控制器](https://sailsjs.com/documentation/concepts/actions-and-controllers) · [Blueprints](https://sailsjs.com/documentation/concepts/blueprints)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0407"></a>
+
+### Sails.js
+
+新增 Sails 动作只返回可借状态，保持其他没有声明的入口关闭。
+
+<details>
+<summary>核对做法与结果</summary>
+
+在 config/routes.js 显式映射 GET 路径到 api/controllers/books 下的新动作，检查动作标识和文件名。用有货、零库存和不存在的编号验证，再查原本没有开放的集合入口。
+
+[回看讲解](#learn-b0407)
+
+</details>
 
 ---
 

@@ -6,6 +6,17 @@
 
 **实测**　Prisma ORM 6.19，生成客户端、同步本地 SQLite、验证失败回滚与关联查询
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [.gitignore](.gitignore)
+- [borrow.cjs](borrow.cjs)
+- [ensure-file.cjs](ensure-file.cjs)
+- [package.json](package.json)
+- [prisma/schema.prisma](prisma/schema.prisma)
+
+</details>
+
 <a id="learn-b0705"></a>
 
 <details>
@@ -13,11 +24,11 @@
 
 **Prisma ORM（Node.js 与 TypeScript）**　以 Prisma ORM 6 为例，生成的 Prisma Client 可按模型声明查询所需字段与关联，并根据查询形状推断 TypeScript 返回类型。
 
-[prisma.io](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries)
+[prisma.io](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries)　·　[独立练习](#try-b0705)
 
 </details>
 
-本例固定 Prisma 6 的生成器、连接配置和客户端导入方式。使用 Node.js 24，在本章空白练习目录执行：
+本例固定 Prisma 6 的生成器、连接配置和客户端导入方式。准备 Node.js 24，在本章的干净副本里安装依赖并运行测试。
 
 ```sh
 npm install
@@ -50,7 +61,7 @@ model Loan {
 }
 ```
 
-数据库文件相对于 schema 所在目录创建。Book.loans 和 Loan.book 是关系字段，Loan.bookId 才是在表内存储的外键值。改变 schema 后，需要同时考虑数据库实际结构和代码客户端是否更新。若 JS 访问不到刚添加的字段，先查客户端生成；若数据库缺列，再核对实际连接文件和结构同步。
+数据库文件相对于 schema 所在目录创建。Book.loans 和 Loan.book 是关系字段，Loan.bookId 才是在表内存储的外键值。改变 schema 后，需要同时考虑数据库实际结构和代码客户端是否更新。若 JS 访问不到刚添加的字段，先查客户端生成。若数据库缺列，再核对实际连接文件和结构同步。
 
 **[borrow.cjs](borrow.cjs)**
 
@@ -107,6 +118,25 @@ run().catch(e=>{console.error(e.message);process.exitCode=1})
 </details>
 
 [Prisma 6 CLI](https://www.prisma.io/docs/orm/v6/reference/prisma-cli-reference) · [数据模型关系](https://www.prisma.io/docs/orm/v6/prisma-schema/data-model/relations) · [事务](https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0705"></a>
+
+### Prisma ORM（Node.js 与 TypeScript）
+
+在 Prisma 事务里让扣库存成功后、写记录完成前抛错，恢复后再正常借阅。
+
+<details>
+<summary>核对做法与结果</summary>
+
+所有写操作都使用同一回调内的事务客户端。失败后用新查询检查库存仍为 1、记录 0。成功后变 0 和 1，再借不能多出一条记录。模型变更后记得重新生成客户端。
+
+[回看讲解](#learn-b0705)
+
+</details>
 
 ---
 

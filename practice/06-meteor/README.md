@@ -6,6 +6,16 @@
 
 **实测**　Meteor 3.6.3，最小脚手架、MongoDB 与两个浏览器页面，检查订阅和方法调用
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [client/main.html](client/main.html)
+- [client/main.js](client/main.js)
+- [imports/books.js](imports/books.js)
+- [server/main.js](server/main.js)
+
+</details>
+
 <a id="learn-b0404"></a>
 
 <details>
@@ -13,7 +23,7 @@
 
 **Meteor.js**　全栈 JavaScript 框架。服务端可发布满足条件的一组文档，客户端订阅后通过本地集合读取数据，响应式视图可随数据变化而更新。
 
-[docs.meteor.com](https://docs.meteor.com/tutorials/data-loading/data-loading)
+[docs.meteor.com](https://docs.meteor.com/tutorials/data-loading/data-loading)　·　[独立练习](#try-b0404)
 
 </details>
 
@@ -100,7 +110,7 @@ Meteor.startup(()=>{
 });
 ```
 
-subscribe 表示对该发布的兴趣，ready 前页面显示等待。Tracker.autorun 读取响应式数据，依赖改变时重新运行，更新页面。客户端方法调用只处理本次操作提示，库存文字始终来自集合。不要收到成功答复就在浏览器再扣一次。示例订阅与页面同寿命；在可卸载组件中还要停止订阅与 autorun。
+subscribe 表示对该发布的兴趣，ready 前页面显示等待。Tracker.autorun 读取响应式数据，依赖改变时重新运行，更新页面。客户端方法调用只处理本次操作提示，库存文字始终来自集合。不要收到成功答复就在浏览器再扣一次。示例订阅与页面同寿命。在可卸载组件中还要停止订阅与 autorun。
 
 ## 按时间线验证
 
@@ -118,6 +128,25 @@ subscribe 表示对该发布的兴趣，ready 前页面显示等待。Tracker.au
 </details>
 
 [集合与异步方法](https://docs.meteor.com/api/collections.html) · [发布、订阅和方法](https://docs.meteor.com/api/meteor.html) · [Tracker](https://docs.meteor.com/api/tracker.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0404"></a>
+
+### Meteor.js
+
+在 Meteor 里开两个窗口轮流借书，核对发布字段和服务器写入条件。
+
+<details>
+<summary>核对做法与结果</summary>
+
+启动时只在首次插入设置库存。两个页面订阅 book.current，从 2 变 1 再到 0。第三次方法调用应返回 empty。确认业务修改发生在服务器，发布只返回必要字段。
+
+[回看讲解](#learn-b0404)
+
+</details>
 
 ---
 

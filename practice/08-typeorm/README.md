@@ -6,6 +6,14 @@
 
 **实测**　TypeORM 0.3、SQL.js 内存数据库。验证目标不存在的回滚、成功移库和源库存不足
 
+<details>
+<summary>本章文件 · 2 份</summary>
+
+- [package.json](package.json)
+- [transfer.cjs](transfer.cjs)
+
+</details>
+
 <a id="learn-b0706"></a>
 
 <details>
@@ -13,7 +21,7 @@
 
 **TypeORM（Node.js 与 TypeScript）**　以实体为中心提供仓库接口。`EntityManager` 可操作多类实体，`Repository` 则把常用查询与保存操作限定在某个具体实体上。
 
-[typeorm.io · 1](https://typeorm.io/docs/working-with-entity-manager/working-with-repository/)　·　[typeorm.io · 2](https://typeorm.io/docs/advanced-topics/transactions/)
+[typeorm.io · 1](https://typeorm.io/docs/working-with-entity-manager/working-with-repository/)　·　[typeorm.io · 2](https://typeorm.io/docs/advanced-topics/transactions/)　·　[独立练习](#try-b0706)
 
 </details>
 
@@ -69,7 +77,7 @@ run().catch(e=>{console.error(e.message);process.exitCode=1})
 3. 第二次改动尝试给 B 增加库存。找不到目标时 affected 为 0，于是抛错。事务回滚，外部再查 A 仍是 2。若只是返回一个错误字符串，回调仍可能被视为正常完成。
 4. 建立 B 架后再次转移，两边都变成 1。此时再移 2 本因来源不足而失败。查询用显式顺序验证各架库存，不能依赖数据库自然顺序。
 
-事务回调中只用参数 manager 派生的仓库。全局 DataSource 产生的仓库可能使用另一条连接。内存驱动的单连接行为有时会掩盖这类错误；换成真实多连接库仍需复验事务和并发。
+事务回调中只用参数 manager 派生的仓库。全局 DataSource 产生的仓库可能使用另一条连接。内存驱动的单连接行为有时会掩盖这类错误。换成真实多连接库仍需复验事务和并发。
 
 ## 独立题
 
@@ -83,6 +91,25 @@ run().catch(e=>{console.error(e.message);process.exitCode=1})
 </details>
 
 [EntitySchema](https://typeorm.io/docs/entity/separating-entity-definition/) · [SQL.js 驱动](https://typeorm.io/docs/drivers/sqlite/) · [事务管理器](https://typeorm.io/docs/advanced-topics/transactions/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0706"></a>
+
+### TypeORM（Node.js 与 TypeScript）
+
+用 TypeORM 将一本书从 1 号架移至尚不存在的 2 号架，随后补上目标架再试。
+
+<details>
+<summary>核对做法与结果</summary>
+
+两次写都从事务 manager 取 Repository。目标不存在时抛错，源库存仍是 2。成功后两边各 1，再移 2 本被拒。最后检查 DataSource 是否关闭。
+
+[回看讲解](#learn-b0706)
+
+</details>
 
 ---
 

@@ -6,6 +6,17 @@
 
 **实测**　NestJS 11 和 TypeScript 5，编译并测试容器取值、有效数字、无效参数和不存在的图书
 
+<details>
+<summary>本章文件 · 5 份</summary>
+
+- [package.json](package.json)
+- [src/books.ts](src/books.ts)
+- [src/check.ts](src/check.ts)
+- [src/main.ts](src/main.ts)
+- [tsconfig.json](tsconfig.json)
+
+</details>
+
 <a id="learn-b0406"></a>
 
 <details>
@@ -13,7 +24,7 @@
 
 **NestJS（Nest.js）**　通过模块组织控制器与提供者。控制器处理路由，服务和仓库等对象作为提供者注册，依赖注入机制负责把它们传给使用方。
 
-[docs.nestjs.com · 1](https://docs.nestjs.com/providers)　·　[docs.nestjs.com · 2](https://docs.nestjs.com/modules)
+[docs.nestjs.com · 1](https://docs.nestjs.com/providers)　·　[docs.nestjs.com · 2](https://docs.nestjs.com/modules)　·　[独立练习](#try-b0406)
 
 </details>
 
@@ -122,6 +133,25 @@ CatalogModule 使用 `providers:[Inventory], exports:[Inventory]`，AppModule �
 </details>
 
 [控制器](https://docs.nestjs.com/controllers) · [提供者](https://docs.nestjs.com/providers) · [类型转换管道](https://docs.nestjs.com/pipes) · [模块](https://docs.nestjs.com/modules)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0406"></a>
+
+### NestJS（Nest.js）
+
+把 NestJS 的 Inventory 挪入独立模块，再请求 /books/abc 与 /books/9。
+
+<details>
+<summary>核对做法与结果</summary>
+
+新模块在 providers 注册并 exports，调用方 imports。ParseIntPipe 在进入服务前拒绝非数字参数，返回 400。合法整数找不到数据由服务抛出 404。TS 类型本身不转换 URL。
+
+[回看讲解](#learn-b0406)
+
+</details>
 
 ---
 
