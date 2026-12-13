@@ -1,6 +1,6 @@
 # 05　Socket.IO 两个窗口共享一本书的库存变化
 
-[← 上一章](../04-total/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-meteor/README.md)
+[← 上一章](../04-total/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-meteor/README.md)
 
 **验收目标**　让发送者得到操作结果，观察者收到同一份新状态，并在重连后恢复当前库存。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-b0405"></a>
+
+**先读懂这一步**　[Socket.IO](../../learn/socketio.md)
 
 <details>
 <summary>先修回顾与原始资料 · Socket.IO</summary>
@@ -183,4 +185,4 @@ test('two subscribers and a returning client',{timeout:15000},async t=>{
 
 ---
 
-[← 上一章](../04-total/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-meteor/README.md)
+[← 上一章](../04-total/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-meteor/README.md)

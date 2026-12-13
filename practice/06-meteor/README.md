@@ -1,6 +1,6 @@
 # 06　Meteor 由服务器发布数据，让两个客户端自动同步
 
-[← 上一章](../05-socket/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-prisma/README.md)
+[← 上一章](../05-socket/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-prisma/README.md)
 
 **验收目标**　分开编写共享集合、服务端发布和业务方法，观察一次扣减如何反映到另一个窗口。
 
@@ -17,6 +17,8 @@
 </details>
 
 <a id="learn-b0404"></a>
+
+**先读懂这一步**　[Meteor.js](../../learn/meteor.md)
 
 <details>
 <summary>先修回顾与原始资料 · Meteor.js</summary>
@@ -150,4 +152,4 @@ subscribe 表示对该发布的兴趣，ready 前页面显示等待。Tracker.au
 
 ---
 
-[← 上一章](../05-socket/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-prisma/README.md)
+[← 上一章](../05-socket/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)　·　[下一章 →](../07-prisma/README.md)

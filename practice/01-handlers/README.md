@@ -1,6 +1,6 @@
 # 01　Express、Koa 与 hapi 共用一份 HTTP 契约
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-nest/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-nest/README.md)
 
 **验收目标**　能在三种请求生命周期中定位参数、运行共享逻辑、设置头和状态码，用一套测试验收。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-b0401"></a>
+
+**先读懂这一步**　[Node.js Web 框架](../../learn/node-web.md)
 
 <details>
 <summary>先修回顾与原始资料 · Node.js Web 框架</summary>
@@ -103,6 +105,8 @@ export async function start(kind,port=0){
 
 <a id="learn-b0402"></a>
 
+**先读懂这一步**　[Express.js](../../learn/express.md)
+
 <details>
 <summary>先修回顾与原始资料 · Express.js</summary>
 
@@ -116,6 +120,8 @@ export async function start(kind,port=0){
 
 <a id="learn-b0403"></a>
 
+**先读懂这一步**　[Koa.js](../../learn/koa.md)
+
 <details>
 <summary>先修回顾与原始资料 · Koa.js</summary>
 
@@ -128,6 +134,8 @@ export async function start(kind,port=0){
 **Koa** 把请求与响应封装在 ctx 中。核心不自带这里需要的路径参数路由器，样例用只匹配一段的正则。最外层先进入，`await next()` 等待下游，回到外层时再补 X-Stack。下游设置 status 和 body，框架最终写出响应。遗漏 await 时，异步下游可能尚未完成外层就已返回。本章只比较正常的数字路径，完整服务还要处理非法 URL 编码、额外方法和尾部斜杠等边界。
 
 <a id="learn-b0409"></a>
+
+**先读懂这一步**　[hapi](../../learn/hapi.md)
 
 <details>
 <summary>先修回顾与原始资料 · hapi</summary>
@@ -248,4 +256,4 @@ for(const kind of ['express','koa','hapi']){
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-nest/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-nest/README.md)

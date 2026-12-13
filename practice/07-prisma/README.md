@@ -1,6 +1,6 @@
 # 07　Prisma 从 schema 生成客户端，验证借阅与回滚
 
-[← 上一章](../06-meteor/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-typeorm/README.md)
+[← 上一章](../06-meteor/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-typeorm/README.md)
 
 **验收目标**　从模型建立两张关联表，用一次交互式事务保证库存变更与借阅记录成对出现。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-b0705"></a>
+
+**先读懂这一步**　[Prisma ORM](../../learn/prisma.md)
 
 <details>
 <summary>先修回顾与原始资料 · Prisma ORM</summary>
@@ -140,4 +142,4 @@ run().catch(e=>{console.error(e.message);process.exitCode=1})
 
 ---
 
-[← 上一章](../06-meteor/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-typeorm/README.md)
+[← 上一章](../06-meteor/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-07)　·　[下一章 →](../08-typeorm/README.md)

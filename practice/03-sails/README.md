@@ -1,6 +1,6 @@
 # 03　Sails 用显式路由把请求送入独立 Action
 
-[← 上一章](../02-nest/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-total/README.md)
+[← 上一章](../02-nest/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-total/README.md)
 
 **验收目标**　看懂配置、路由和动作文件之间的对应关系，能限制自动生成的入口。
 
@@ -17,6 +17,8 @@
 </details>
 
 <a id="learn-b0407"></a>
+
+**先读懂这一步**　[Sails.js](../../learn/sails.md)
 
 <details>
 <summary>先修回顾与原始资料 · Sails.js</summary>
@@ -107,4 +109,4 @@ Blueprints 可以按模型与动作约定提供自动化入口。本例未注册
 
 ---
 
-[← 上一章](../02-nest/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-total/README.md)
+[← 上一章](../02-nest/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-total/README.md)

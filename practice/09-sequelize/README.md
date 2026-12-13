@@ -1,6 +1,6 @@
 # 09　Sequelize 用 PostgreSQL 验证两张表一起回滚
 
-[← 上一章](../08-typeorm/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)
+[← 上一章](../08-typeorm/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)
 
 **验收目标**　创建模型与关联，让一次借阅同时更新库存与写记录，再主动抛异常确认两者都能撤销。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0707"></a>
+
+**先读懂这一步**　[Sequelize](../../learn/sequelize.md)
 
 <details>
 <summary>先修回顾与原始资料 · Sequelize</summary>
@@ -146,4 +148,4 @@ GROUP BY b.id,b.stock ORDER BY b.id DESC LIMIT 1;
 
 ---
 
-[← 上一章](../08-typeorm/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)
+[← 上一章](../08-typeorm/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-09)

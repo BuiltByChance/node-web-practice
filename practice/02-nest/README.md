@@ -1,6 +1,6 @@
 # 02　NestJS 把路径、数据转换与库存服务放进模块
 
-[← 上一章](../01-handlers/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-sails/README.md)
+[← 上一章](../01-handlers/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-sails/README.md)
 
 **验收目标**　沿着 Module → Controller → Provider 找到具体实现，解释为何把参数写成 number 还不够。
 
@@ -18,6 +18,8 @@
 </details>
 
 <a id="learn-b0406"></a>
+
+**先读懂这一步**　[NestJS](../../learn/nestjs.md)
 
 <details>
 <summary>先修回顾与原始资料 · NestJS</summary>
@@ -155,4 +157,4 @@ CatalogModule 使用 `providers:[Inventory], exports:[Inventory]`，AppModule �
 
 ---
 
-[← 上一章](../01-handlers/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-sails/README.md)
+[← 上一章](../01-handlers/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-sails/README.md)

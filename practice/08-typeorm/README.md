@@ -1,6 +1,6 @@
 # 08　TypeORM 用一个事务把书从 A 架移到 B 架
 
-[← 上一章](../07-prisma/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-sequelize/README.md)
+[← 上一章](../07-prisma/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-sequelize/README.md)
 
 **验收目标**　掌握实体定义、DataSource 生命周期、Repository 与事务专用管理器。
 
@@ -15,6 +15,8 @@
 </details>
 
 <a id="learn-b0706"></a>
+
+**先读懂这一步**　[TypeORM](../../learn/typeorm.md)
 
 <details>
 <summary>先修回顾与原始资料 · TypeORM</summary>
@@ -113,4 +115,4 @@ run().catch(e=>{console.error(e.message);process.exitCode=1})
 
 ---
 
-[← 上一章](../07-prisma/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-sequelize/README.md)
+[← 上一章](../07-prisma/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-08)　·　[下一章 →](../09-sequelize/README.md)

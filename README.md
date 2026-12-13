@@ -1,5 +1,9 @@
 # Node.js 服务与数据访问实战笔记
 
+先让一个地址能返回一本书，再把查找、校验、错误和保存拆开，观察不同 Node.js 框架在哪一步接手。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　Node.js Web 框架把普通函数接到了哪里](learn/node-web.md)　·　[全部 12 篇讲解](learn/README.md)
+
 从 `GET /books/1` 这一份图书库存契约开始。先比较常用 HTTP 框架的路由与生命周期，再让两个页面同步，最后证明一次借阅的两条写入一起提交或一起回滚。每章拥有自己的目录和测试数据，可以按技术直接进入。
 
 **运行环境**　以 Node.js 24 与 npm 为主。先进入章节文件夹执行安装命令，每次只启动相应的练习服务。Meteor 章使用独立开发工具，最后一章需要本机 PostgreSQL。浏览器读到的库存不可直接作为数据库扣减依据。
@@ -9,6 +13,46 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/node-web-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/node-web-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **9 章 · 12 个条目 · 12 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　Express、Koa 与 hapi 共用一份 HTTP 契约**
+
+[Node.js Web 框架](learn/node-web.md)　·　[Express.js](learn/express.md)　·　[Koa.js](learn/koa.md)　·　[hapi](learn/hapi.md)
+
+**02　NestJS 把路径、数据转换与库存服务放进模块**
+
+[NestJS](learn/nestjs.md)
+
+**03　Sails 用显式路由把请求送入独立 Action**
+
+[Sails.js](learn/sails.md)
+
+**04　Total.js 在启动期安装路由，在请求期返回数据**
+
+[Total.js](learn/totaljs.md)
+
+**05　Socket.IO 两个窗口共享一本书的库存变化**
+
+[Socket.IO](learn/socketio.md)
+
+**06　Meteor 由服务器发布数据，让两个客户端自动同步**
+
+[Meteor.js](learn/meteor.md)
+
+**07　Prisma 从 schema 生成客户端，验证借阅与回滚**
+
+[Prisma ORM](learn/prisma.md)
+
+**08　TypeORM 用一个事务把书从 A 架移到 B 架**
+
+[TypeORM](learn/typeorm.md)
+
+**09　Sequelize 用 PostgreSQL 验证两张表一起回滚**
+
+[Sequelize](learn/sequelize.md)
 
 ## 第一次动手
 

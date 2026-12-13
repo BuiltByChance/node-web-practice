@@ -1,6 +1,6 @@
 # 04　Total.js 在启动期安装路由，在请求期返回数据
 
-[← 上一章](../03-sails/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-socket/README.md)
+[← 上一章](../03-sails/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-socket/README.md)
 
 **验收目标**　在常规控制器目录创建一条 GET 路由，把框架提供的控制器参数映射到业务查询。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0408"></a>
+
+**先读懂这一步**　[Total.js](../../learn/totaljs.md)
 
 <details>
 <summary>先修回顾与原始资料 · Total.js</summary>
@@ -93,4 +95,4 @@ function show(ctrl){
 
 ---
 
-[← 上一章](../03-sails/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-socket/README.md)
+[← 上一章](../03-sails/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-socket/README.md)
