@@ -1,6 +1,8 @@
 # TypeScript 第一眼，冒号、问号、竖线与尖括号怎样读
 
-[← 上一篇](node-data.md)　·　[基础目录](README.md)　·　[下一篇 →](sql.md)
+[← 上一篇](node-data.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](sql.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-types)
 
 当你看到 `function show(book: Book): string`，先试着读成一句话。「这个函数名叫 show，接收一本符合 Book 约定的书，应该交回一段文字。」TypeScript 能让我们在执行前描述值的形状，并让检查工具发现许多不相符的用法。下面全部例子都可以在 [TypeScript 官方练习页](https://www.typescriptlang.org/play) 中逐段接着写。左边放 TypeScript，查看检查提示和转换后的 JavaScript，再运行观察输出。只使用本课虚构数据。
 
@@ -99,4 +101,4 @@ unknown 表示值虽然来了，暂时不能假设它的形状。typeof 检查�
 
 ---
 
-[← 上一篇](node-data.md)　·　[基础目录](README.md)　·　[下一篇 →](sql.md)
+[先猜结果，再一步步核对](../walk.md#walk-types)　·　[← 上一篇](node-data.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](sql.md)

@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/07-prisma/README.md)　·　[独立练习](../practice/07-prisma/README.md#try-b0705)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[Node.js 进程、Map、require 与导出](basics/node-data.md)　·　[表、行、键、查询和聚合](basics/sql.md)　·　[Promise、then、await 和错误处理](basics/async.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[Node.js 进程、Map、require 与导出](basics/node-data.md)　·　[表、行、键、查询和聚合](basics/sql.md)　·　[Promise、then、await 和错误处理](basics/async.md)
 
 **需要时回看**　[对象关系映射](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/orm.md)
 

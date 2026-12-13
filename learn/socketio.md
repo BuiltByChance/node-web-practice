@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/05-socket/README.md)　·　[独立练习](../practice/05-socket/README.md#try-b0405)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)　·　[Promise、then、await 和错误处理](basics/async.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)　·　[Promise、then、await 和错误处理](basics/async.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
 
 **需要时回看**　[Node.js Web 框架](node-web.md)　·　[实时通信](https://github.com/BuiltByChance/api-communication-practice/blob/main/learn/real-time.md)
 

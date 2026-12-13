@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/02-nest/README.md)　·　[独立练习](../practice/02-nest/README.md#try-b0406)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[TypeScript 类型、联合、泛型与可选值](basics/types.md)　·　[Node.js 进程、Map、require 与导出](basics/node-data.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[TypeScript 类型、联合、泛型与可选值](basics/types.md)　·　[Node.js 进程、Map、require 与导出](basics/node-data.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
 
 **需要时回看**　[Express.js](express.md)　·　[TypeScript](https://github.com/BuiltByChance/frontend-engineering-review/blob/main/learn/typescript.md)
 

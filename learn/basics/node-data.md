@@ -1,6 +1,8 @@
 # Node.js 中的 Map、require、process 和一次失败怎样读
 
-[← 上一篇](network.md)　·　[基础目录](README.md)　·　[下一篇 →](types.md)
+[← 上一篇](network.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](types.md)
+
+[先猜结果，再一步步核对](../walk.md#walk-map)
 
 同一份目录，有的文件第一行是 import，有的是 require。接口可能把书号当文字，有的又写成数字。先在两个短文件里弄清 Node.js 是怎样拿到输入、找到另一份文件、区分两种书号的。安装 Node.js 24，在一个空目录的终端执行 `node --version` 确认。
 
@@ -77,4 +79,4 @@ if (id === undefined) {
 
 ---
 
-[← 上一篇](network.md)　·　[基础目录](README.md)　·　[下一篇 →](types.md)
+[先猜结果，再一步步核对](../walk.md#walk-map)　·　[← 上一篇](network.md)　·　[基础目录](README.md)　·　[查术语与代码符号](symbols.md)　·　[下一篇 →](types.md)

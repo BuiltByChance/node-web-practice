@@ -2,7 +2,9 @@
 
 先让一个地址能返回一本书，再把查找、校验、错误和保存拆开，观察不同 Node.js 框架在哪一步接手。
 
-**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　Node.js Web 框架把普通函数接到了哪里](learn/node-web.md)　·　[全部 12 篇讲解](learn/README.md)
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[看懂术语和符号](learn/basics/symbols.md)　·　[逐步看](learn/walk.md)　·　[第 1 篇　Node.js Web 框架把普通函数接到了哪里](learn/node-web.md)　·　[全部 12 篇讲解](learn/README.md)
+
+**短路线**　[写一个能返回书名的网址](learn/README.md)　用两个书号分别得到 200 和 404，再把检查逻辑放到正确的位置。
 
 从 `GET /books/1` 这一份图书库存契约开始。先比较常用 HTTP 框架的路由与生命周期，再让两个页面同步，最后证明一次借阅的两条写入一起提交或一起回滚。每章拥有自己的目录和测试数据，可以按技术直接进入。
 

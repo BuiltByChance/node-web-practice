@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-handlers/README.md)　·　[独立练习](../practice/01-handlers/README.md#try-b0409)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)　·　[Promise、then、await 和错误处理](basics/async.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)　·　[Promise、then、await 和错误处理](basics/async.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
 
 **需要时回看**　[Node.js Web 框架](node-web.md)
 
@@ -95,7 +95,7 @@ server.route({
 
 </details>
 
-[hapi 服务器与路由](https://hapi.dev/tutorials/gettingstarted/)　·　[server.inject](https://hapi.dev/api/#-await-serverinjectoptions)
+[hapi 服务器与路由](https://github.com/hapijs/hapi)　·　[server.inject](https://github.com/hapijs/hapi/blob/master/API.md)
 
 ---
 

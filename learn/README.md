@@ -1,8 +1,16 @@
 # Node.js 服务与数据访问 · 从头学
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
 
 先让一个地址能返回一本书，再把查找、校验、错误和保存拆开，观察不同 Node.js 框架在哪一步接手。
+
+## 先完成一件小事　写一个能返回书名的网址
+
+[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md) → [Node.js、npm、模块和 import](basics/modules.md) → [Node.js 进程、Map、require 与导出](basics/node-data.md) → [Node.js Web 框架](node-web.md) → [Express.js](express.md)
+
+用两个书号分别得到 200 和 404，再把检查逻辑放到正确的位置。
+
+## 逐篇学习
 
 第一次读代码，先按 [基础课目录](basics/README.md) 选择要补的写法。每篇开头给出本篇会用到的基础。遇到长程序先跟一组明确输入，看执行到哪一行时结果发生变化。
 
@@ -23,4 +31,4 @@
 
 ---
 
-[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)
+[专题首页](../README.md)　·　[从保存文件开始](basics/README.md)　·　[查语法](basics/symbols.md)　·　[逐步看](walk.md)　·　[按词找练习](../practice/index.md)　·　[闭卷自测](../practice/quiz.md)

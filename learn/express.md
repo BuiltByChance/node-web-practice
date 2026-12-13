@@ -2,7 +2,9 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-handlers/README.md)　·　[独立练习](../practice/01-handlers/README.md#try-b0402)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)　·　[函数、参数、返回值、箭头与回调](basics/functions.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Node.js、npm、模块和 import](basics/modules.md)　·　[对象、数组、循环、解构、map 与展开](basics/js-data.md)　·　[函数、参数、返回值、箭头与回调](basics/functions.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+
+[先猜结果，再一步步核对](walk.md#walk-express)
 
 **需要时回看**　[Node.js Web 框架](node-web.md)
 
@@ -113,7 +115,7 @@ await 等待 Promise 对应的操作完成。第一个等响应，第二个读�
 
 </details>
 
-[Express 路由](https://expressjs.com/en/guide/routing.html)　·　[Express 5 请求体处理](https://expressjs.com/en/5x/api.html#express.json)　·　[错误处理](https://expressjs.com/en/guide/error-handling.html)
+[Express 路由](https://expressjs.com/en/guide/routing.html)　·　[Express 5 请求体处理](https://expressjs.com/en/5x/api/express/#expressjson)　·　[错误处理](https://expressjs.com/en/guide/error-handling.html)
 
 ---
 
