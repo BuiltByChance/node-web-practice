@@ -99,6 +99,25 @@ const changed = await repo.createQueryBuilder()
 
 [实体结构定义](https://typeorm.io/docs/entity/separating-entity-definition/)　·　[Repository](https://typeorm.io/docs/working-with-entity-manager/working-with-repository/)　·　[事务中的管理器](https://typeorm.io/docs/advanced-topics/transactions/)
 
+## 换个情况，自己判断
+
+用 TypeORM 事务把书从 A 移到 B。A 用事务提供的管理器扣减，B 却改用外层全局管理器。有什么风险？
+
+- **A**　B 的操作可能脱离当前事务，无法可靠地与 A 同时撤销
+- **B**　只要两行 JavaScript 写在同一对花括号里，数据库就会自动绑定
+- **C**　使用两个管理器能保证出错时自动多回滚一次
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 同一操作需要用事务回调给的管理器取得仓库并执行读写，确保处于同一事务范围。
+
+**如果你选了 B**　代码的词法范围与数据库的事务连接是两件事。要看实际调用用的管理器。
+
+**如果你选了 C**　回滚只撤销属于相应事务的变更。再找一个管理器并不会加倍保护。
+
+</details>
+
 ---
 
 **继续动手**　[TypeORM 用一个事务把书从 A 架移到 B 架](../practice/08-typeorm/README.md)　·　[独立完成一道变式](../practice/08-typeorm/README.md#try-b0706)

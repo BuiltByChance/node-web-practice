@@ -95,6 +95,25 @@ Nest 的 providers 表示本模块提供哪些对象，exports 允许其他模�
 
 [第一步与默认 HTTP 适配器](https://docs.nestjs.com/first-steps)　·　[控制器](https://docs.nestjs.com/controllers)　·　[转换管道](https://docs.nestjs.com/pipes)　·　[模块导入导出](https://docs.nestjs.com/modules)
 
+## 换个情况，自己判断
+
+NestJS 路径传来文字 '1'，Map 用数字 1 作键。没有自动转换配置，只写 id: number，为什么还是查不到？
+
+- **A**　必须把所有书号都换成数组下标查找
+- **B**　Map 会把数字 1 自动改成字符串 '01'
+- **C**　路径参数没有在运行时转成整数
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** TypeScript 标注帮助检查源码。路径中的字符串和 Map 的数字键不同，可用 ParseIntPipe 在运行时解析。
+
+**如果你选了 A**　这里按键查询恰好适用。修正入口处的值类型即可继续用 Map。
+
+**如果你选了 B**　Map 保留放进去的键类型，无法靠补零解决类型不一致。
+
+</details>
+
 ---
 
 **继续动手**　[NestJS 把路径、数据转换与库存服务放进模块](../practice/02-nest/README.md)　·　[独立完成一道变式](../practice/02-nest/README.md#try-b0406)

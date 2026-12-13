@@ -77,6 +77,25 @@ Socket.IO 保证到达的消息按发送顺序交付，但默认的交付语义�
 
 [发事件与确认](https://socket.io/docs/v4/emitting-events/)　·　[房间](https://socket.io/docs/v4/rooms/)　·　[交付保证](https://socket.io/docs/v4/delivery-guarantees/)
 
+## 换个情况，自己判断
+
+A 和 B 在线看同一本书。A 点击借阅后只给 A 发确认回调，B 的页面仍显示旧库存。怎样同时满足两人的需要？
+
+- **A**　单独确认给 A，另向相关连接发库存
+- **B**　让 B 在收到 A 的新库存时也发一次借阅请求
+- **C**　只把确认回调里的数据写得更完整
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 一次操作的答复和共享状态的变化有不同的接收者。B 需要能收到并处理第二类事件。
+
+**如果你选了 B**　B 只需要更新显示。再次借阅会导致一次额外的业务操作。
+
+**如果你选了 C**　确认仍然只返回这次调用的一方。增加字段不会让 B 自动收到事件。
+
+</details>
+
 ---
 
 **继续动手**　[Socket.IO 两个窗口共享一本书的库存变化](../practice/05-socket/README.md)　·　[独立完成一道变式](../practice/05-socket/README.md#try-b0405)

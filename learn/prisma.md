@@ -87,6 +87,25 @@ await db.$transaction(async tx => {
 
 [Prisma 6 数据模型](https://www.prisma.io/docs/orm/v6/prisma-schema/data-model/models)　·　[关联查询](https://www.prisma.io/docs/orm/v6/prisma-client/queries/relation-queries)　·　[事务](https://www.prisma.io/docs/orm/v6/prisma-client/queries/transactions)
 
+## 换个情况，自己判断
+
+在练习的 Prisma 模型中新增可选字段，并只运行 prisma generate。客户端认识它，查询旧库却说缺列。为何？
+
+- **A**　只生成了客户端，还没有将新增字段同步到数据库表
+- **B**　要先插入一条带新字段的记录，表才会自动加列
+- **C**　重新命名 JavaScript 变量就能给表加列
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 先核对连接的练习库，再在这份可丢弃的副本上按照教程同步结构。真实项目还要审查迁移。
+
+**如果你选了 B**　关系表的列必须先存在。直接把未知列写入旧表会继续失败。
+
+**如果你选了 C**　本地变量名不会在数据库中创建新的物理字段。
+
+</details>
+
 ---
 
 **继续动手**　[Prisma 从 schema 生成客户端，验证借阅与回滚](../practice/07-prisma/README.md)　·　[独立完成一道变式](../practice/07-prisma/README.md#try-b0705)

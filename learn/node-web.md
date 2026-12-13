@@ -83,6 +83,25 @@ server.listen(8400, '127.0.0.1', () => console.log('可以打开 8400 端口了'
 
 [Node.js HTTP 请求和响应](https://nodejs.org/api/http.html)　·　[URL 的 pathname](https://nodejs.org/api/url.html#urlpathname)　·　[测试运行器](https://nodejs.org/api/test.html)
 
+## 换个情况，自己判断
+
+查书函数在终端里能返回库存。浏览器请求 /books/1 却得不到结果。还要由 Web 层完成哪组工作？
+
+- **A**　打印一次库存到服务器的终端
+- **B**　解析输入、查书并写回响应
+- **C**　把函数名字改成和网址里的 books 完全一致
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 函数能计算结果，只有把输入和输出接到请求、响应上，浏览器才能收到这次查询的答复。
+
+**如果你选了 A**　终端中的输出能帮助开发者观察程序。浏览器读取的是网络响应。
+
+**如果你选了 C**　普通 JavaScript 函数没有自动对应网址，仍要匹配请求并调用它。
+
+</details>
+
 ---
 
 **继续动手**　[Express、Koa 与 hapi 共用一份 HTTP 契约](../practice/01-handlers/README.md)　·　[独立完成一道变式](../practice/01-handlers/README.md#try-b0401)

@@ -74,6 +74,25 @@ function summary(ctrl) {
 
 [Total.js 官方框架源码与文档入口](https://github.com/totaljs/framework5)　·　[官方示例库](https://github.com/totaljs/examples)
 
+## 换个情况，自己判断
+
+Total.js 练习启动一次，无热重载。随后依次访问三个能匹配 show 的地址。记录路由安装和收到书号的两处日志各出现几次？
+
+- **A**　安装 1 次，收到书号 1 次
+- **B**　安装 3 次，收到书号 3 次
+- **C**　安装 1 次，收到书号 3 次
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** install 在装入控制器时登记处理函数。匹配的请求每次到来才执行 show。
+
+**如果你选了 A**　能复用的是登记好的处理规则，后两个请求依然各自调用 show。
+
+**如果你选了 B**　每次请求都会进入处理函数，正常情况下无须逐次重新安装路由。
+
+</details>
+
 ---
 
 **继续动手**　[Total.js 在启动期安装路由，在请求期返回数据](../practice/04-total/README.md)　·　[独立完成一道变式](../practice/04-total/README.md#try-b0408)

@@ -117,6 +117,25 @@ await 等待 Promise 对应的操作完成。第一个等响应，第二个读�
 
 [Express 路由](https://expressjs.com/en/guide/routing.html)　·　[Express 5 请求体处理](https://expressjs.com/en/5x/api/express/#expressjson)　·　[错误处理](https://expressjs.com/en/guide/error-handling.html)
 
+## 换个情况，自己判断
+
+Express 里第一段 app.use 只设置 X-Stack 响应头，既不发响应也不调用 next。后面已经有匹配的 app.get。会怎样？
+
+- **A**　设置一个响应头就会自动发送完整的查书结果
+- **B**　请求停在第一段，后面的查询没有得到执行机会
+- **C**　这段函数执行完了，Express 会自动运行所有后续路由
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 只设响应头还没有结束响应。要交给后续中间件，需要调用 next()。
+
+**如果你选了 A**　响应头是附加信息。这里还没有生成或发送正文。
+
+**如果你选了 C**　这类中间件要主动移交处理。写在文件后面不代表一定执行。
+
+</details>
+
 ---
 
 **继续动手**　[Express、Koa 与 hapi 共用一份 HTTP 契约](../practice/01-handlers/README.md)　·　[独立完成一道变式](../practice/01-handlers/README.md#try-b0402)

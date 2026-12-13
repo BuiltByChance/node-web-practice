@@ -96,6 +96,25 @@ const match = /^\/books\/([^/]+)$/.exec(ctx.path);
 
 [Koa 处理顺序与 context](https://koajs.com/)　·　[上下文 API](https://github.com/koajs/koa/blob/master/docs/api/context.md)　·　[可等待的计时器](https://nodejs.org/api/timers.html#timers-promises-api)
 
+## 换个情况，自己判断
+
+Koa 外层打印 A，接着 await next()，最后打印 D。内层打印 B，等待片刻后打印 C。只有一次正常请求，顺序是什么？
+
+- **A**　A B C D
+- **B**　A B D C
+- **C**　A D B C
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 外层先运行到等待处，内层完成后外层才从 await 之后继续。
+
+**如果你选了 B**　如果直接调用 next() 却没有等待，才容易在下游还在等时就打印 D。
+
+**如果你选了 C**　调用 next() 会启动下游。不会等自己把后半段先执行完才交给下一层。
+
+</details>
+
 ---
 
 **继续动手**　[Express、Koa 与 hapi 共用一份 HTTP 契约](../practice/01-handlers/README.md)　·　[独立完成一道变式](../practice/01-handlers/README.md#try-b0403)

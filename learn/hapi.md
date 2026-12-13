@@ -97,6 +97,25 @@ server.route({
 
 [hapi 服务器与路由](https://github.com/hapijs/hapi)　·　[server.inject](https://github.com/hapijs/hapi/blob/master/API.md)
 
+## 换个情况，自己判断
+
+hapi 用 server.inject 对 GET /books/2 返回了预期正文。凭这条测试能确定什么？
+
+- **A**　这条模拟请求的处理符合预期
+- **B**　本机某个端口已经能让真实浏览器连接
+- **C**　访问任意书号都能查到记录
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** inject 可以在进程内把请求交给应用，适合检验路由和响应行为。
+
+**如果你选了 B**　这个测试无需开启网络监听。实际访问端口要另外验证。
+
+**如果你选了 C**　这次只测试了 2 号书，未知书号的分支还没有执行。
+
+</details>
+
 ---
 
 **继续动手**　[Express、Koa 与 hapi 共用一份 HTTP 契约](../practice/01-handlers/README.md)　·　[独立完成一道变式](../practice/01-handlers/README.md#try-b0409)

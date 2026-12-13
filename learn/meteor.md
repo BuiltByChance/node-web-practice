@@ -91,6 +91,25 @@ sub 是这次订阅的句柄，可问它是否已就绪。autorun 先执行一�
 
 [Meteor 安装](https://docs.meteor.com/about/install.html)　·　[集合与异步更新](https://docs.meteor.com/api/collections)　·　[发布、订阅与方法](https://docs.meteor.com/api/meteor)　·　[Tracker](https://docs.meteor.com/api/tracker)
 
+## 换个情况，自己判断
+
+Meteor 中 B 已订阅图书数据，却只在启动时取一次库存并写入页面。要随数据变化更新文字，应该怎样改？
+
+- **A**　在 A 的请求完成时只修改 A 页面的文字
+- **B**　给初次读取的数字改一个带 reactive 的变量名
+- **C**　在 Tracker.autorun 中读库存并更新页面
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 在 Tracker.autorun 里读取相关数据就能建立依赖。当数据变化使计算失效时，它可以再执行。
+
+**如果你选了 A**　两个窗口各有自己的页面。B 要从自己收到的数据变化出发更新显示。
+
+**如果你选了 B**　变量名不会记录依赖。把一次读出的数换名后仍只是那时的值。
+
+</details>
+
 ---
 
 **继续动手**　[Meteor 由服务器发布数据，让两个客户端自动同步](../practice/06-meteor/README.md)　·　[独立完成一道变式](../practice/06-meteor/README.md#try-b0404)

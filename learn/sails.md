@@ -68,6 +68,25 @@ module.exports.routes = {
 
 [Sails 路由配置](https://sailsjs.com/documentation/concepts/routes)　·　[动作与控制器](https://sailsjs.com/documentation/concepts/actions-and-controllers)　·　[Blueprints](https://sailsjs.com/documentation/concepts/blueprints)
 
+## 换个情况，自己判断
+
+练习中已经关闭自动路由。在 api/controllers/books 创建 available.js 后，GET /books/2/available 依然 404。还缺什么？
+
+- **A**　把参数名 id 改成固定值 2 就能自动发布入口
+- **B**　把动作名写进页面的按钮文字里就可以了
+- **C**　在路由表中将 GET 路径指向新动作
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 在 config/routes.js 显式将这个路径指向 books/available，再重启应用。新文件只提供了动作实现。
+
+**如果你选了 A**　参数捕获发生在已有路由匹配时，单改动作内部变量无法创建路由。
+
+**如果你选了 B**　按钮上的字不会在服务端登记路径，直接请求也仍然找不到。
+
+</details>
+
 ---
 
 **继续动手**　[Sails 用显式路由把请求送入独立 Action](../practice/03-sails/README.md)　·　[独立完成一道变式](../practice/03-sails/README.md#try-b0407)

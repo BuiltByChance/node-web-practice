@@ -85,6 +85,25 @@ allSettled 等两次 Promise 都有结论，即使一次失败也能检查另一
 
 [模型定义](https://sequelize.org/docs/v6/core-concepts/model-basics/)　·　[实例与重新加载](https://sequelize.org/docs/v6/core-concepts/model-instances/)　·　[关联](https://sequelize.org/docs/v6/core-concepts/assocs/)　·　[事务回调](https://sequelize.org/docs/v6/other-topics/transactions/)
 
+## 换个情况，自己判断
+
+Sequelize 已经读到一份库存为 5 的实例。随后通过模型的更新操作把库中这一行改成 4 并提交。怎样让手里的旧实例反映新值？
+
+- **A**　再执行一次相同的扣减让两边追平
+- **B**　等待实例 reload() 完成
+- **C**　只把旧实例赋给另一个变量就能刷新
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** reload 用对应标识重新查询，并用结果更新内存里的这份实例。要注意还没保存的本地改动会被覆盖。
+
+**如果你选了 A**　又扣一次会改变真实业务数据。这里只需要重新读取已经提交的数。
+
+**如果你选了 C**　新变量指向同一份内存对象，没有读取数据库。
+
+</details>
+
 ---
 
 **继续动手**　[Sequelize 用 PostgreSQL 验证两张表一起回滚](../practice/09-sequelize/README.md)　·　[独立完成一道变式](../practice/09-sequelize/README.md#try-b0707)
