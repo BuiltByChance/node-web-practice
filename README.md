@@ -6,9 +6,9 @@
 
 **推荐顺序**　只做一条完整路线，可选择第 1、5、7 章，再尝试下面的联合作业。准备比较框架，可先固定请求和预期结果，再替换不同请求处理器。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/node-web-practice/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/node-web-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/node-web-practice/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/node-web-practice/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**9 章 · 12 个条目 · 12 道分项练习与对应解法 · 1 项综合验收**
+**9 章 · 12 个条目 · 12 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -17,6 +17,12 @@
 `npm install`，再执行 `npm test`
 
 **通过条件**　Express、Koa 和 hapi 都能区分有货、零库存和书目不存在。
+
+## 改错挑战
+
+**[查不到书、刚好零本、上游暂时不可用，页面如何区分](practice/challenge/README.md)**　实现只读库存接口，用真实 HTTP 请求检查状态码、方法限制和 JSON 内容。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Node.js 24。已验证初始实现触发失败，参考实现通过同一套 7 项检查。
 
 ## 用同一组请求验收不同服务框架与数据访问方式
 

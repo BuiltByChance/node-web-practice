@@ -4,6 +4,8 @@
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
+[改错挑战 · 查不到书、刚好零本、上游暂时不可用，页面如何区分](challenge/README.md)
+
 <a id="quiz-01"></a>
 
 ## [01　Express、Koa 与 hapi 共用一份 HTTP 契约](01-handlers/README.md)
